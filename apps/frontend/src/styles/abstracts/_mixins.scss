@@ -1,0 +1,7 @@
+@use 'variables' as vars;
+
+@mixin mobile {
+  @media (max-width: vars.$breakpoint-md) {
+    @content;
+  }
+}

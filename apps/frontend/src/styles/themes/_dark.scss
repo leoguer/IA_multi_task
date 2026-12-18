@@ -1,0 +1,7 @@
+@use '../abstracts/variables' as vars;
+
+[data-theme='dark'] {
+  --color-background: #{vars.$color-dark};
+  --color-text: #{vars.$color-light};
+  --color-primary: #{vars.$color-primary-dark};
+}

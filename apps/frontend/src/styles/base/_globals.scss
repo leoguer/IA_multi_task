@@ -1,0 +1,17 @@
+:root {
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --radius-md: 8px;
+  background-color: var(--color-background);
+  font-family: "Google Sans Flex", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" 0,
+    "wdth" 100,
+    "ROND" 0;
+  & * {
+    color:var(--color-text);
+  }
+}
