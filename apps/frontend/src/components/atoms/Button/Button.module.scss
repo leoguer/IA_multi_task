@@ -1,0 +1,128 @@
+@use '../../../styles/abstracts/variables' as vars;
+@use 'sass:map';
+@use 'sass:color';
+
+$button-sizes: (
+    sm: (
+        padding: 6px 12px,
+        font-size: 12px,
+        radius-gap: 4px,
+    ),
+    md: (
+        padding: 8px 16px,
+        font-size: 14px,
+        radius-gap: 6px,
+    ),
+    lg: (
+        padding: 12px 24px,
+        font-size: 16px,
+        radius-gap: 8px,
+    ),
+);
+
+$button-styles: (
+    neutral: (
+        light: (background-color: vars.$gray-900, color: vars.$gray-50),
+        dark: (background-color: vars.$gray-50, color: vars.$gray-900),
+    ),
+    success: (
+        light: (background-color: vars.$green-400, color: vars.$gray-50),
+        dark: (background-color: vars.$green-400, color: vars.$gray-50),
+    ),
+    danger: (
+        light: (background-color: vars.$red-400, color: vars.$gray-50),
+        dark: (background-color: vars.$red-400, color: vars.$gray-50),
+    ),
+    warning: (
+        light: (background-color: vars.$amber-400, color: vars.$gray-50),
+        dark: (background-color: vars.$amber-400, color: vars.$gray-50),
+    ),
+    info: (
+        light: (background-color: vars.$blue-400, color: vars.$gray-50),
+        dark: (background-color: vars.$blue-400, color: vars.$gray-50),
+    ),
+);
+
+$button-formats: regular, light, outline, ghosted;
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    font-family: "Google Sans Flex", Arial, sans-serif;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+
+    // Le style global :root * impose une couleur au contenu du bouton.
+    &:is(button) * {
+        color: inherit;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+@mixin button-size($config) {
+    padding: map.get($config, padding);
+    font-size: map.get($config, font-size);
+    border-radius: map.get($config, radius-gap);
+    gap: map.get($config, radius-gap);
+}
+
+@each $size, $config in $button-sizes {
+    .#{$size} {
+        @include button-size($config);
+    }
+}
+
+@mixin button-format($format, $config) {
+    $accent: map.get($config, background-color);
+    $text: map.get($config, color);
+
+    @if $format == regular {
+        background-color: $accent;
+        color: $text;
+
+        &:hover:not(:disabled) {
+            background-color: color.mix($text, $accent, 6%);
+        }
+
+        &:active:not(:disabled) {
+            background-color: color.mix($text, $accent, 10%);
+        }
+    } @else {
+        color: $accent;
+        background-color: transparent;
+
+        @if $format == outline {
+            border-color: $accent;
+        } @else if $format == light {
+            background-color: color.change($accent, $alpha: 0.20);
+        }
+
+        &:hover:not(:disabled) {
+            background-color: color.change($accent, $alpha: 0.40);
+        }
+
+        &:active:not(:disabled) {
+            background-color: color.change($accent, $alpha: 0.18);
+        }
+    }
+}
+
+// Les deux classes sont portÃ©es par le mÃªme Ã©lÃ©ment, par exemple .success.outline.
+@each $style, $themes in $button-styles {
+    @each $format in $button-formats {
+        .#{$style}.#{$format} {
+            @include button-format($format, map.get($themes, light));
+
+            [data-theme='dark'] & {
+                @include button-format($format, map.get($themes, dark));
+            }
+        }
+    }
+}
